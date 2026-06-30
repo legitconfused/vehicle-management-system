@@ -9,8 +9,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
 const inspectionSchema = z.object({
-  tripId: z.number({ invalid_type_error: 'Trip ID is required' }).int().positive(),
-  finalMileage: z.number({ invalid_type_error: 'Final mileage is required' }).int().positive(),
+  tripId: z.number({ error: 'Trip ID is required' }).int().positive(),
+  finalMileage: z.number({ error: 'Final mileage is required' }).int().positive(),
   faultDescription: z.string().max(1024, 'Fault description must be 1024 characters or fewer').optional(),
 });
 
@@ -167,3 +167,5 @@ export default function DriverInspectionPage() {
     </main>
   );
 }
+
+

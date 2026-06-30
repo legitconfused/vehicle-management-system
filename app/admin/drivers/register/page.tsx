@@ -24,7 +24,7 @@ const baseRegisterDriverSchema = z.object({
   issuingState: z.string().optional(),
   yearsOfExperience: z.string().optional(),
 
-  driverClass: z.enum(['Private', 'Commercial'], { required_error: 'Required' }),
+  driverClass: z.enum(['Private', 'Commercial'], { error: 'Required' }),
   assignedVehicle: z.string().optional(),
   driverStatus: z.string().optional(),
   notes: z.string().optional(),
@@ -361,3 +361,4 @@ export default function RegisterDriver() {
     </div>
   );
 }
+
